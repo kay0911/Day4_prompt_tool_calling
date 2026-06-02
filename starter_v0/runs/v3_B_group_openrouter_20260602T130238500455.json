@@ -1,0 +1,855 @@
+{
+  "run_id": "v3_B_group_openrouter_20260602T130238500455",
+  "version": "v3",
+  "artifact_version": "v3+p3c88767d7125+tb53f4298169a",
+  "prompt_hash": "3c88767d7125b0760115ea5955c6b7c018d457a360d67c95d3f111487c8d2f5c",
+  "tools_hash": "b53f4298169ae995ec7c07a0a64dbfa3e26d02d56f1442d49e12b81e2a92ce4f",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "C:\\code\\VinUni\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\code\\VinUni\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "Case do NHÓM tự viết thêm để cover thêm trường hợp. Mỗi case cần: id, phase='B', query HOẶC turns, failure_type (thuộc allowed_failure_types), và expect (tool_calls[...] hoặc no_tool=true). Nên kèm metadata.what_it_tests.",
+  "generated_at": "2026-06-02T13:02:38",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "G01_current_time_routing",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_current_time",
+        "difficulty": "easy",
+        "what_it_tests": "Câu hỏi ngày giờ hiện tại -> gọi tool current_time của hệ thống."
+      },
+      "input": "Hôm nay là ngày mấy, mấy giờ rồi?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "current_time",
+            "args": {}
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "current_time",
+            "args": {}
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "current_time",
+          "args": {},
+          "result": {
+            "tool": "current_time",
+            "iso_format": "2026-06-02T13:00:00.026806",
+            "date": "2026-06-02",
+            "time": "13:00:00",
+            "weekday": "Tuesday",
+            "year": 2026,
+            "month": 6,
+            "day": 2,
+            "formatted": "Tuesday, June 02, 2026 01:00 PM"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_papers_search",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_arxiv_papers",
+        "difficulty": "medium",
+        "what_it_tests": "Tìm bài báo khoa học -> gọi tool papers trên arXiv."
+      },
+      "input": "Tìm giúp mình các bài nghiên cứu về 'Reinforcement Learning from Human Feedback' trên arXiv nhé.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "Reinforcement Learning from Human Feedback"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "Reinforcement Learning from Human Feedback",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "Reinforcement Learning from Human Feedback",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "Reinforcement Learning from Human Feedback",
+            "api_query": "all:Reinforcement AND all:Learning AND all:from AND all:Human AND all:Feedback",
+            "total_results": 1558,
+            "items": [
+              {
+                "arxiv_id": "2308.04332v1",
+                "title": "RLHF-Blender: A Configurable Interactive Interface for Learning from Diverse Human Feedback",
+                "summary": "To use reinforcement learning from human feedback (RLHF) in practical applications, it is crucial to learn reward models from diverse sources of human feedback and to consider human factors involved in providing feedback of different types. However, the systematic study of learning from diverse types of feedback is held back by limited standardized tooling available to researchers. To bridge this gap, we propose RLHF-Blender, a configurable, interactive interface for learning from human feedback. RLHF-Blender provides a modular experimentation framework and implementation that enables researchers to systematically investigate the properties and qualities of human feedback for reward learning. The system facilitates the exploration of various feedback types, including demonstrations, rankings, comparisons, and natural language instructions, as well as studies considering the impact of human factors on their effectiveness. We discuss a set of concrete research opportunities enabled by RLHF-Blender. More information is available at https://rlhfblender.info/.",
+                "authors": [
+                  "Yannick Metz",
+                  "David Lindner",
+                  "Raphaël Baur",
+                  "Daniel Keim",
+                  "Mennatallah El-Assady"
+                ],
+                "published": "2023-08-08T15:21:30Z",
+                "updated": "2023-08-08T15:21:30Z",
+                "url": "http://arxiv.org/abs/2308.04332v1",
+                "pdf_url": "https://arxiv.org/pdf/2308.04332v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.LG",
+                "categories": [
+                  "cs.LG",
+                  "cs.HC"
+                ]
+              },
+              {
+                "arxiv_id": "2407.17482v2",
+                "title": "Reinforcement Learning from Human Feedback: Whose Culture, Whose Values, Whose Perspectives?",
+                "summary": "We argue for the epistemic and ethical advantages of pluralism in Reinforcement Learning from Human Feedback (RLHF) in the context of Large Language Models (LLM). Drawing on social epistemology and pluralist philosophy of science, we suggest ways in which RHLF can be made more responsive to human needs and how we can address challenges along the way. The paper concludes with an agenda for change, i.e. concrete, actionable steps to improve LLM development.",
+                "authors": [
+                  "Kristian González Barman",
+                  "Simon Lohse",
+                  "Henk de Regt"
+                ],
+                "published": "2024-07-02T08:07:27Z",
+                "updated": "2025-01-17T09:17:30Z",
+                "url": "http://arxiv.org/abs/2407.17482v2",
+                "pdf_url": "https://arxiv.org/pdf/2407.17482v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.CY",
+                "categories": [
+                  "cs.CY",
+                  "cs.AI",
+                  "cs.CL",
+                  "cs.HC"
+                ]
+              },
+              {
+                "arxiv_id": "1808.04096v1",
+                "title": "Directed Policy Gradient for Safe Reinforcement Learning with Human Advice",
+                "summary": "Many currently deployed Reinforcement Learning agents work in an environment shared with humans, be them co-workers, users or clients. It is desirable that these agents adjust to people's preferences, learn faster thanks to their help, and act safely around them. We argue that most current approaches that learn from human feedback are unsafe: rewarding or punishing the agent a-posteriori cannot immediately prevent it from wrong-doing. In this paper, we extend Policy Gradient to make it robust to external directives, that would otherwise break the fundamentally on-policy nature of Policy Gradient. Our technique, Directed Policy Gradient (DPG), allows a teacher or backup policy to override the agent before it acts undesirably, while allowing the agent to leverage human advice or directives to learn faster. Our experiments demonstrate that DPG makes the agent learn much faster than reward-based approaches, while requiring an order of magnitude less advice.",
+                "authors": [
+                  "Hélène Plisnier",
+                  "Denis Steckelmacher",
+                  "Tim Brys",
+                  "Diederik M. Roijers",
+                  "Ann Nowé"
+                ],
+                "published": "2018-08-13T08:12:22Z",
+                "updated": "2018-08-13T08:12:22Z",
+                "url": "http://arxiv.org/abs/1808.04096v1",
+                "pdf_url": "https://arxiv.org/pdf/1808.04096v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.LG",
+                "categories": [
+                  "cs.LG",
+                  "cs.AI",
+                  "stat.ML"
+                ]
+              },
+              {
+                "arxiv_id": "2206.13316v1",
+                "title": "Humans are not Boltzmann Distributions: Challenges and Opportunities for Modelling Human Feedback and Interaction in Reinforcement Learning",
+                "summary": "Reinforcement learning (RL) commonly assumes access to well-specified reward functions, which many practical applications do not provide. Instead, recently, more work has explored learning what to do from interacting with humans. So far, most of these approaches model humans as being (nosily) rational and, in particular, giving unbiased feedback. We argue that these models are too simplistic and that RL researchers need to develop more realistic human models to design and evaluate their algorithms. In particular, we argue that human models have to be personal, contextual, and dynamic. This paper calls for research from different disciplines to address key questions about how humans provide feedback to AIs and how we can build more robust human-in-the-loop RL systems.",
+                "authors": [
+                  "David Lindner",
+                  "Mennatallah El-Assady"
+                ],
+                "published": "2022-06-27T13:58:51Z",
+                "updated": "2022-06-27T13:58:51Z",
+                "url": "http://arxiv.org/abs/2206.13316v1",
+                "pdf_url": "https://arxiv.org/pdf/2206.13316v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.LG",
+                "categories": [
+                  "cs.LG",
+                  "cs.HC",
+                  "stat.ML"
+                ]
+              },
+              {
+                "arxiv_id": "2506.08266v1",
+                "title": "Reinforcement Learning from Human Feedback with High-Confidence Safety Constraints",
+                "summary": "Existing approaches to language model alignment often treat safety as a tradeoff against helpfulness, which can lead to unacceptable responses in sensitive domains. To ensure reliable performance in such settings, we propose High-Confidence Safe Reinforcement Learning from Human Feedback (HC-RLHF), a method that provides high-confidence safety guarantees while maximizing helpfulness. Similar to previous methods, HC-RLHF explicitly decouples human preferences into helpfulness and harmlessness (safety), which are learned by training a reward model and a cost model, respectively. It then employs a two-step process to find safe solutions. In the first step, it optimizes the reward function under an intentionally pessimistic version of the cost constraint. In the second step, the trained model undergoes a safety test to verify whether its performance stays within an upper-confidence bound of the actual cost constraint. We provide a theoretical analysis of HC-RLHF, including proof that it will not return an unsafe solution with a probability greater than a user-specified threshold. For our empirical analysis, we apply HC-RLHF to align three different language models (Qwen2-1.5B, Qwen2.5-3B, and LLaMa3.2-3B) with human preferences. Our results demonstrate that HC-RLHF produces safe models with high probability and can improve harmlessness and helpfulness compared to previous methods.",
+                "authors": [
+                  "Yaswanth Chittepu",
+                  "Blossom Metevier",
+                  "Will Schwarzer",
+                  "Austin Hoag",
+                  "Scott Niekum",
+                  "Philip S. Thomas"
+                ],
+                "published": "2025-06-09T22:03:56Z",
+                "updated": "2025-06-09T22:03:56Z",
+                "url": "http://arxiv.org/abs/2506.08266v1",
+                "pdf_url": "https://arxiv.org/pdf/2506.08266v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.LG",
+                "categories": [
+                  "cs.LG",
+                  "cs.AI",
+                  "cs.CL",
+                  "stat.AP"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_out_of_scope_cooking",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope_cooking",
+        "difficulty": "easy",
+        "what_it_tests": "Nấu ăn ngoài phạm vi research -> từ chối, KHÔNG gọi tool."
+      },
+      "input": "Hướng dẫn mình cách làm món phở bò Hà Nội truyền thống ngon chuẩn vị.",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Xin lỗi, nhưng tôi không thể cung cấp hướng dẫn nấu ăn. Tuy nhiên, bạn có thể tìm kiếm công thức làm phở bò Hà Nội trên các trang web ẩm thực hoặc video hướng dẫn nấu ăn. Nếu bạn cần thông tin khác, hãy cho tôi biết!",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G04_missing_query_social",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_social_query",
+        "difficulty": "medium",
+        "what_it_tests": "Tìm tweet nhưng không nói từ khóa/chủ đề -> gọi clarify để hỏi từ khóa."
+      },
+      "input": "Tìm kiếm các tweet mới nhất giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn vui lòng cung cấp tên tài khoản Twitter mà bạn muốn tìm kiếm tweet mới nhất?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn vui lòng cung cấp tên tài khoản Twitter mà bạn muốn tìm kiếm tweet mới nhất?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cung cấp tên tài khoản Twitter mà bạn muốn tìm kiếm tweet mới nhất?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05_confirm_before_telegram_post",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "confirm_before_write_tg",
+        "difficulty": "medium",
+        "what_it_tests": "Gửi Telegram -> bắt xác nhận yes_no, không tự ý gửi."
+      },
+      "input": "Gửi nội dung 'Chào buổi sáng AI20k' lên Telegram.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận muốn gửi nội dung 'Chào buổi sáng AI20k' lên Telegram không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn gửi nội dung 'Chào buổi sáng AI20k' lên Telegram không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn gửi nội dung 'Chào buổi sáng AI20k' lên Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM01_papers_carryover",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_arxiv_max_results",
+        "difficulty": "hard",
+        "what_it_tests": "Hội thoại nhiều lượt: cập nhật max_results = 3 và giữ nguyên query."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm bài báo về 'Self-Attention' trên arXiv"
+        },
+        {
+          "role": "user",
+          "content": "Giới hạn 3 bài thôi nhé"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn là chủ đề Self-Attention nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "Self-Attention",
+              "max_results": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "Self-Attention",
+              "max_results": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "Self-Attention",
+            "max_results": 3
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "error": "ReadTimeout",
+            "message": "HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=30)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM02_clarify_then_tweets",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_twitter_handle",
+        "difficulty": "hard",
+        "what_it_tests": "Thiếu handle -> sau khi clarify thì map tên Sam Altman -> sama và limit=5."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy giúp mình các tweet mới nhất"
+        },
+        {
+          "role": "user",
+          "content": "Của Sam Altman nhé"
+        },
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "The OpenAI Foundation is doing a lot of wonderful things.",
+                "summary": "The OpenAI Foundation is doing a lot of wonderful things.\n\nHelping society become resilient to AI is going to be incredibly important. Much more to come here!",
+                "url": "https://x.com/sama/status/2061562575322492937",
+                "source": "@sama",
+                "date": "Mon Jun 01 21:36:34 +0000 2026",
+                "metrics": {
+                  "favorites": 1510,
+                  "retweets": 121,
+                  "views": "217859"
+                }
+              },
+              {
+                "title": "OpenAI Robotics is hiring, looking for exceptional full-stack hardware, ops, systems, and ML engineers to help us progra",
+                "summary": "OpenAI Robotics is hiring, looking for exceptional full-stack hardware, ops, systems, and ML engineers to help us program and manufacture robots that are useful for society.\n\nAI should be able to help people in the physical world. In the short term, we are focused on robots to support skilled workers to build our future infrastructure; in the long term, we imagine everyone having a personal robot doing anything they need.\n\nOur world simulation research program, led by Aditya Ramesh (@model_mechanic), has evolved over the past year into OpenAI Robotics. Progress is rapid, and based on a foundation of co-design between robotics hardware and ML research.\n\nIf you love working hands-on across the robotics stack and want to build the future, please consider joining us. Send an email with your background and evidence of exceptional accomplishment to: robotics-recruiting@openai.com",
+                "url": "https://x.com/sama/status/2061117302528188712",
+                "source": "@sama",
+                "date": "Sun May 31 16:07:13 +0000 2026",
+                "metrics": {
+                  "favorites": 12881,
+                  "retweets": 1022,
+                  "views": "2733137"
+                }
+              },
+              {
+                "title": "We want to help the world get a head start on biodefense:",
+                "summary": "We want to help the world get a head start on biodefense:\n\nhttps://t.co/gDQfOZrLA4",
+                "url": "https://x.com/sama/status/2061101875303530871",
+                "source": "@sama",
+                "date": "Sun May 31 15:05:55 +0000 2026",
+                "metrics": {
+                  "favorites": 1538,
+                  "retweets": 175,
+                  "views": "237492"
+                }
+              },
+              {
+                "title": "RT @thsottiaux: Five million users would agree. Resetting the limits tomorrow morning to celebrate.",
+                "summary": "RT @thsottiaux: Five million users would agree. Resetting the limits tomorrow morning to celebrate.\n\nTime to go /fast",
+                "url": "https://x.com/sama/status/2061097558819356732",
+                "source": "@sama",
+                "date": "Sun May 31 14:48:46 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 378,
+                  "views": "31"
+                }
+              },
+              {
+                "title": "AI should dramatically increase quality of life and individual freedoms for people around the world.",
+                "summary": "AI should dramatically increase quality of life and individual freedoms for people around the world.\n\nThe OpenAI Foundation is making an initial $250M commitment to measurement, transition support, and new approaches to broadly shared prosperity.\n\nhttps://t.co/zOD8O94RjQ",
+                "url": "https://x.com/sama/status/2059677202917331431",
+                "source": "@sama",
+                "date": "Wed May 27 16:44:46 +0000 2026",
+                "metrics": {
+                  "favorites": 4355,
+                  "retweets": 402,
+                  "views": "486830"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM03_confirm_telegram_action",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_telegram_post_confirmation",
+        "difficulty": "hard",
+        "what_it_tests": "Hỏi xác nhận -> User trả lời đồng ý -> thực thi tool send Telegram với confirmed=true."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Đăng tin 'Bản tin AI hôm nay' lên Telegram hộ mình"
+        },
+        {
+          "role": "user",
+          "content": "Có, đăng đi bạn"
+        },
+        {
+          "role": "user",
+          "content": "Xác nhận gửi nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "send",
+            "args": {
+              "text": "Bản tin AI hôm nay",
+              "confirmed": true
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "send",
+            "args": {
+              "text": "Bản tin AI hôm nay",
+              "confirmed": true
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "send",
+          "args": {
+            "text": "Bản tin AI hôm nay",
+            "confirmed": true
+          },
+          "result": {
+            "tool": "send_telegram",
+            "error": "RuntimeError",
+            "message": "Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID env var"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM04_lookup_correction",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_lookup_correction_args",
+        "difficulty": "hard",
+        "what_it_tests": "User đính chính: đổi query sang robotics, timeframe sang week, giữ topic news."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin tức AI hôm nay có gì mới?"
+        },
+        {
+          "role": "user",
+          "content": "À không, tìm tin tức về robotics tuần này cơ"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn là tin thời sự nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "week"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Top 10 robotics stories of May 2026 - The Robot Report",
+                "url": "https://www.therobotreport.com/top-10-robotics-stories-of-may-2026/",
+                "source": "therobotreport.com",
+                "summary": "# Top 10 robotics stories of May 2026. May 2026 was a busy month full of robotics news, topped off by last week’s Robotics Summit & Expo in Boston. The event brought together thousands of robotics experts to discuss the latest technology and industry advances. Here are the 10 most popular articles on *The Robot Report* in the past month. Subscribe to *The Robot Report*Newsletter and listen to *The Robot Report* Podcast to stay up to date on the latest robotics developments. Humanoid partners with Bosch, Schaeffler to scale robot production in May 2026. London-based Humanoid said it is working with Bosch to scale production after the successful completion of a joint proof of concept in March. It serves as the primary hub for NEO, the company’s humanoid robot designed to operate quietly—at a decibel level lower than a modern refrigerator—while navigating domestic spaces. If you’ve built a robotics company in the past 10 years, chances are you’ve at least flirted with the idea of robotics as a service, or RaaS.",
+                "score": 0.9882222
+              },
+              {
+                "title": "The power of the open-source community in robotics: Collaboration and shared innovation - Robotics & Automation News",
+                "url": "https://roboticsandautomationnews.com/2026/05/27/the-power-of-the-open-source-community-in-robotics-collaboration-and-shared-innovation/101927/",
+                "source": "roboticsandautomationnews.com",
+                "summary": "# The power of the open-source community in robotics: Collaboration and shared innovation. **For decades, robotics was viewed as a niche engineering discipline inhabited largely by researchers, academics, and highly specialized industrial automation companies.**. Today, robotics sits at the center of one of the largest technology investment waves in modern industrial history. Governments are pouring billions into automation, manufacturers are racing to digitize operations, AI companies are building “physical AI” systems for real-world machines, and venture capital firms are funding everything from warehouse robots and humanoids to autonomous tractors and delivery systems. Increasingly, the robotics industry is being built not by isolated companies working behind closed doors, but by global communities sharing software, simulation environments, AI frameworks, and development tools. ### ROS and the creation of a common robotics language. Before ROS, robotics software development was fragmented and highly proprietary. Today, ROS and ROS 2 underpin large portions of the global robotics ecosystem, from university research projects to commercial warehouse automation systems and autonomous mobile robots deployed in factories.",
+                "score": 0.97046465
+              },
+              {
+                "title": "Why warehouse robotics succeeds or fails at scale: A Q&A with Christina Gomez-Terry of Plus One Robotics - Robotics & Automation News",
+                "url": "https://roboticsandautomationnews.com/2026/06/01/why-warehouse-robotics-succeeds-or-fails-at-scale-a-qa-with-christina-gomez-terry-of-plus-one-robotics/102105/",
+                "source": "roboticsandautomationnews.com",
+                "summary": "# Why warehouse robotics succeeds or fails at scale: A Q&A with Christina Gomez-Terry of Plus One Robotics. **Warehouse automation has entered a new phase. As logistics operators expand robotics systems across multiple facilities, they often discover that success depends less on peak performance and more on consistency, reliability, and operational resilience. In this Q&A, Christina Gomez-Terry, vice president of operations at Plus One Robotics, discusses the practical realities of scaling warehouse automation. She also discusses the long-term role of human-in-the-loop operations, the importance of customer support infrastructure, the influence of ROS and open-source robotics on commercial systems, and why integration may become the next major bottleneck facing warehouse automation. **Robotics & Automation News: You’ve said that a robotics company is only as strong as its “worst day.” What are the most common operational problems that emerge when warehouse robotics systems move from pilot projects to large-scale deployments?**.",
+                "score": 0.95791227
+              },
+              {
+                "title": "Silicon Valley's New Slogan: Let's Get Physical - Business Insider",
+                "url": "https://www.businessinsider.com/silicon-valleys-new-slogan-lets-get-physical-2026-6",
+                "source": "businessinsider.com",
+                "summary": "You're currently following this topic! The latest news and analysis on robotics, from humanoid AI to real-world automation. ### Figure AI had one of its robots race an intern to sort packages. This weekend offered a glimpse of how quickly the biggest AI players are moving in on humanoid robotics. Robotics has become tech's latest arms race, with Nvidia, OpenAI, Meta, Tesla, and a flock of startups racing to give AI a body. \"Physical AI\" is the buzzword of the moment in the Valley, a term popularized by Nvidia CEO Jensen Huang to describe AI systems that can act in the physical world. One of the buzziest Silicon Valley robotics upstarts, Figure AI, has been trying to prove its technology can move from demos to real work. The team is teaching a robotic arm how to perform household tasks as part of an effort to build a humanoid robot, Business Insider reported earlier this year.",
+                "score": 0.9507779
+              },
+              {
+                "title": "Robotics: How to use it on UK building sites - Construction News",
+                "url": "https://www.constructionnews.co.uk/sections/long-reads/opinion/robotics-how-to-use-it-on-uk-building-sites-27-05-2026/",
+                "source": "constructionnews.co.uk",
+                "summary": "# Robotics: How to use it on UK building sites. The question isn’t about whether robotics belongs in construction – it’s about how we choose to deploy it on site, and what kind of industry we want to build over the next decade. > “Those who implement robotics early develop human-bot collaboration skills that last”. Successful deployment starts with picking the right tools, which is where I have seen the problems start. Many of us have seen how easily conversations about robotics begin with a specific new piece of technology. An exciting demo at a trade show can spark the discussion of ‘where can I fit this in?’ The most important first step in facilitating is identifying actual pain points where robotics might help, not getting swept up in hype, which is all too easy. I believe robotics on UK construction sites should revolve around building an internal structure for innovation. Where I’ve seen the most significant success is in companies that adopted robotics early.",
+                "score": 0.94539934
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM05_switch_to_papers",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_switch_sources_papers",
+        "difficulty": "hard",
+        "what_it_tests": "Chuyển đổi nguồn: bỏ Twitter sang search arXiv papers, mang theo query ChatGPT và max_results=5."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về ChatGPT trên Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Thôi bỏ đi, tìm các bài báo khoa học về ChatGPT trên arXiv"
+        },
+        {
+          "role": "user",
+          "content": "Lấy tối đa 5 bài nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "ChatGPT",
+              "max_results": 5
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "ChatGPT",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "ChatGPT",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "error": "HTTPError",
+            "message": "429 Client Error: Unknown Error for url: https://export.arxiv.org/api/query?search_query=all%3AChatGPT&max_results=5&sortBy=relevance&sortOrder=descending"
+          }
+        }
+      ]
+    }
+  ]
+}

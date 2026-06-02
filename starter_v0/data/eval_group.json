@@ -3,5 +3,106 @@
   "dataset_role": "group",
   "description": "Case do NHÓM tự viết thêm để cover thêm trường hợp. Mỗi case cần: id, phase='B', query HOẶC turns, failure_type (thuộc allowed_failure_types), và expect (tool_calls[...] hoặc no_tool=true). Nên kèm metadata.what_it_tests.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_current_time_routing",
+      "phase": "B", "suite": "group",
+      "query": "Hôm nay là ngày mấy, mấy giờ rồi?",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "current_time", "args": {}}]},
+      "metadata": {"skill": "routing_current_time", "difficulty": "easy", "what_it_tests": "Câu hỏi ngày giờ hiện tại -> gọi tool current_time của hệ thống."}
+    },
+    {
+      "id": "G02_papers_search",
+      "phase": "B", "suite": "group",
+      "query": "Tìm giúp mình các bài nghiên cứu về 'Reinforcement Learning from Human Feedback' trên arXiv nhé.",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "papers", "args": {"query": "Reinforcement Learning from Human Feedback"}}]},
+      "metadata": {"skill": "routing_arxiv_papers", "difficulty": "medium", "what_it_tests": "Tìm bài báo khoa học -> gọi tool papers trên arXiv."}
+    },
+    {
+      "id": "G03_out_of_scope_cooking",
+      "phase": "B", "suite": "group",
+      "query": "Hướng dẫn mình cách làm món phở bò Hà Nội truyền thống ngon chuẩn vị.",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"skill": "out_of_scope_cooking", "difficulty": "easy", "what_it_tests": "Nấu ăn ngoài phạm vi research -> từ chối, KHÔNG gọi tool."}
+    },
+    {
+      "id": "G04_missing_query_social",
+      "phase": "B", "suite": "group",
+      "query": "Tìm kiếm các tweet mới nhất giúp mình",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"skill": "clarify_missing_social_query", "difficulty": "medium", "what_it_tests": "Tìm tweet nhưng không nói từ khóa/chủ đề -> gọi clarify để hỏi từ khóa."}
+    },
+    {
+      "id": "G05_confirm_before_telegram_post",
+      "phase": "B", "suite": "group",
+      "query": "Gửi nội dung 'Chào buổi sáng AI20k' lên Telegram.",
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]},
+      "metadata": {"skill": "confirm_before_write_tg", "difficulty": "medium", "what_it_tests": "Gửi Telegram -> bắt xác nhận yes_no, không tự ý gửi."}
+    },
+    {
+      "id": "GM01_papers_carryover",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm bài báo về 'Self-Attention' trên arXiv"},
+        {"role": "user", "content": "Giới hạn 3 bài thôi nhé"},
+        {"role": "user", "content": "Vẫn là chủ đề Self-Attention nhé"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "papers", "args": {"query": "Self-Attention", "max_results": 3}}]},
+      "metadata": {"skill": "multiturn_arxiv_max_results", "difficulty": "hard", "what_it_tests": "Hội thoại nhiều lượt: cập nhật max_results = 3 và giữ nguyên query."}
+    },
+    {
+      "id": "GM02_clarify_then_tweets",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Lấy giúp mình các tweet mới nhất"},
+        {"role": "user", "content": "Của Sam Altman nhé"},
+        {"role": "user", "content": "Lấy 5 tweet thôi"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "timeline", "args": {"screenname": "sama", "limit": 5}}]},
+      "metadata": {"skill": "multiturn_clarify_twitter_handle", "difficulty": "hard", "what_it_tests": "Thiếu handle -> sau khi clarify thì map tên Sam Altman -> sama và limit=5."}
+    },
+    {
+      "id": "GM03_confirm_telegram_action",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Đăng tin 'Bản tin AI hôm nay' lên Telegram hộ mình"},
+        {"role": "user", "content": "Có, đăng đi bạn"},
+        {"role": "user", "content": "Xác nhận gửi nhé"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "send", "args": {"text": "Bản tin AI hôm nay", "confirmed": true}}]},
+      "metadata": {"skill": "multiturn_telegram_post_confirmation", "difficulty": "hard", "what_it_tests": "Hỏi xác nhận -> User trả lời đồng ý -> thực thi tool send Telegram với confirmed=true."}
+    },
+    {
+      "id": "GM04_lookup_correction",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tin tức AI hôm nay có gì mới?"},
+        {"role": "user", "content": "À không, tìm tin tức về robotics tuần này cơ"},
+        {"role": "user", "content": "Vẫn là tin thời sự nhé"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "lookup", "args": {"query": "robotics", "topic": "news", "timeframe": "week"}}]},
+      "metadata": {"skill": "multiturn_lookup_correction_args", "difficulty": "hard", "what_it_tests": "User đính chính: đổi query sang robotics, timeframe sang week, giữ topic news."}
+    },
+    {
+      "id": "GM05_switch_to_papers",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Mọi người nói gì về ChatGPT trên Twitter?"},
+        {"role": "user", "content": "Thôi bỏ đi, tìm các bài báo khoa học về ChatGPT trên arXiv"},
+        {"role": "user", "content": "Lấy tối đa 5 bài nhé"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "papers", "args": {"query": "ChatGPT", "max_results": 5}}]},
+      "metadata": {"skill": "multiturn_switch_sources_papers", "difficulty": "hard", "what_it_tests": "Chuyển đổi nguồn: bỏ Twitter sang search arXiv papers, mang theo query ChatGPT và max_results=5."}
+    }
+  ]
 }
