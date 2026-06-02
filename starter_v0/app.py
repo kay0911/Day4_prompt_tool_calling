@@ -24,8 +24,30 @@ if str(ROOT) not in sys.path:
 
 from env_loader import load_lab_env
 from providers import make_provider
+
+import importlib
+# Force reload of tools and chat packages to bypass Python module caching in Streamlit
+if "tools" in sys.modules:
+    for mod_name in list(sys.modules.keys()):
+        if mod_name.startswith("tools."):
+            try:
+                importlib.reload(sys.modules[mod_name])
+            except Exception:
+                pass
+    try:
+        importlib.reload(sys.modules["tools"])
+    except Exception:
+        pass
+
+if "chat" in sys.modules:
+    try:
+        importlib.reload(sys.modules["chat"])
+    except Exception:
+        pass
+
 from tools import TOOL_FUNCTIONS, load_tool_declarations, to_openai_tools
 from chat import execute_tool_call, assistant_tool_message, tool_results_message, trim_history
+
 
 # Load environment keys
 load_lab_env(ROOT)

@@ -123,3 +123,21 @@ tools:
       type: object
       properties: {}
 
+  - name: market_prices
+    description: "Xem giá vàng (trong nước SJC & quốc tế), tỷ giá tiền ảo (BTC, ETH, BNB...) và thị trường chứng khoán (VN-Index, FPT, VIC, S&P 500, Nasdaq...)."
+    parameters:
+      type: object
+      properties:
+        category:
+          type: string
+          enum: [all, gold, crypto, stocks]
+          default: "all"
+          description: "Phân loại thông tin tài chính cần tra cứu"
+        symbols:
+          type: array
+          default: []
+          description: "Danh sách mã cụ thể cần tra cứu nếu muốn (ví dụ: ['BTC', 'SJC', 'FPT'])"
+          items:
+            type: string
+
+

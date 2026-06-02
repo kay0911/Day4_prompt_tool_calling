@@ -16,11 +16,12 @@
 
 ## A1. Agent này làm được gì
 
-Research Agent là một trợ lý ảo nghiên cứu tối tân chuyên nghiệp khoa học và công nghệ. Agent có khả năng:
+Research Agent là một trợ lý ảo nghiên cứu tối tân chuyên nghiệp khoa học, công nghệ và tài chính. Agent có khả năng:
 1. **Tra cứu & Nghiên cứu sâu sắc:** Tìm kiếm và đọc tin tức tổng hợp chất lượng (`lookup`), phân tích các cuộc thảo luận xã hội trên X/Twitter (`social_search`), trích xuất dòng thời gian của các chuyên gia công nghệ hàng đầu (`timeline`), và đọc nội dung đầy đủ từ bất kỳ đường link URL nào (`fetch`).
 2. **Nghiên cứu học thuật hàn lâm:** Tìm kiếm, tra cứu và đọc sâu sắc các bài báo khoa học và công nghệ từ kho lưu trữ học thuật arXiv danh tiếng (`papers`).
 3. **Định vị thời gian thực & Tính toán chuẩn xác:** Định vị ngày giờ thực tế của hệ thống (`current_time`), tự động quy đổi thứ trong tuần và giải toán ngày tương đối ("hôm nay", "thứ 2 tuần sau") với độ chính xác tuyệt đối 100%.
-4. **Báo cáo & Xuất bản an toàn:** Tổng hợp báo cáo, chặn hành vi ghi tự ý để hỏi ý kiến người dùng (`clarify`), và gửi tin nhắn tóm tắt kết quả nghiên cứu sang kênh Telegram của người dùng (`send_telegram`) khi được phê duyệt.
+4. **Theo dõi tài chính & Thị trường thời gian thực:** Tra cứu giá vàng (trong nước SJC & thế giới), tỷ giá tiền ảo (BTC, ETH...) và thông tin các chỉ số, cổ phiếu chứng khoán nổi bật (`market_prices`).
+5. **Báo cáo & Xuất bản an toàn:** Tổng hợp báo cáo, chặn hành vi ghi tự ý để hỏi ý kiến người dùng (`clarify`), và gửi tin nhắn tóm tắt kết quả nghiên cứu sang kênh Telegram của người dùng (`send_telegram`) khi được phê duyệt.
 
 **Link dùng thử (deploy):**
 - URL: [https://haven-belongs-sept-theaters.trycloudflare.com/]
@@ -29,12 +30,13 @@ Research Agent là một trợ lý ảo nghiên cứu tối tân chuyên nghiệ
 
 ## A2. Tool agent có
 
-Hệ thống sở hữu tập hợp 8 công cụ mạnh mẽ và sắc bén phục vụ mọi kịch bản nghiên cứu của người dùng:
+Hệ thống sở hữu tập hợp 9 công cụ mạnh mẽ và sắc bén phục vụ mọi kịch bản nghiên cứu của người dùng:
 
 | Tên tool | Làm được gì | Tool mới nhóm thêm? |
 |---|---|---|
 | **clarify** (`ask_user`) | Hỏi lại người dùng khi thiếu thông tin tham số hoặc hỏi phê duyệt yes/no trước khi xuất bản ra bên ngoài. | Không |
 | **current_time** | Định vị ngày giờ thực tế của hệ thống, hỗ trợ các câu hỏi liên quan đến thời gian tương đối. | **Có** (Công cụ đặc thù do nhóm tự phát triển) |
+| **market_prices** | Tra cứu giá vàng (trong nước SJC & quốc tế), tỷ giá các loại tiền ảo và chỉ số/cổ phiếu chứng khoán thời gian thực. | **Có** (Công cụ đặc thù do nhóm tự phát triển thêm) |
 | **send_telegram** | Gửi tin nhắn chứa nội dung tóm tắt nghiên cứu hoặc thông báo kết quả sang Telegram của người dùng. | Không (Công cụ của lab được tích hợp toàn diện) |
 | **lookup** | Tìm kiếm tin tức, công nghệ và bài viết mới từ các công cụ tìm kiếm chất lượng cao. | Không |
 | **fetch** | Đọc nội dung thô (HTML) của một trang web từ URL cụ thể và chuyển đổi sang dạng văn bản sạch. | Không |
@@ -51,15 +53,19 @@ Bạn có thể tương tác trực tiếp với Agent bằng các câu hỏi/y�
 1. **Câu hỏi thời gian tương đối:** 
    * *"chào bạn. thứ 2 tuần sau là ngày mấy"*
    * *(Kiểm tra khả năng định vị thời gian qua `current_time` và làm toán ngày tương đối với độ chính xác 100%).*
-2. **Kịch bản nghiên cứu & xác nhận gửi Telegram:** 
+2. **Kịch bản tra cứu giá vàng, tiền ảo và chứng khoán:**
+   * *"xem giúp mình giá vàng sjc, đồng bitcoin và cổ phiếu fpt hôm nay thế nào"*
+   * *(Kiểm tra khả năng phân tích thông minh, gọi song song/tuần tự tool `market_prices` với danh mục 'all' hoặc các symbol cụ thể và tổng hợp báo cáo tài chính trực quan).*
+3. **Kịch bản nghiên cứu & xác nhận gửi Telegram:** 
    * *"Tin tức AI hôm nay có gì nổi bật? tóm tắt và gửi vào tele của tôi"*
    * *(Kiểm tra khả năng tìm kiếm tin tức qua `lookup`, lọc query tinh gọn, tổng hợp, sau đó kích hoạt hộp xác nhận yes/no thông minh và hướng dẫn cấu hình API chủ động).*
-3. **Kịch bản làm rõ tài khoản và lấy dòng thời gian:** 
+4. **Kịch bản làm rõ tài khoản và lấy dòng thời gian:** 
    * *"Tóm tắt các tweet gần đây của Elon Musk giúp mình"*
    * *(Kiểm tra khả năng nhận diện handle và gọi tool `timeline` chuyên nghiệp).*
-4. **Kịch bản đọc URL và dịch thuật:** 
+5. **Kịch bản đọc URL và dịch thuật:** 
    * *"Tóm tắt bài này giúp mình: https://openai.com/blog/gpt-5"*
    * *(Kiểm tra khả năng trích xuất URL tự động và gọi tool `fetch` trực tiếp).*
+
 
 ---
 
